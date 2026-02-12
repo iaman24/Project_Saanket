@@ -1,0 +1,83 @@
+SAANKET - QUICK START & TROUBLESHOOTING GUIDE
+==============================================
+
+STEP 1: START BACKEND
+----------------------
+1. Open Command Prompt
+2. Run these commands:
+   cd c:\Users\LENOVO\Desktop\SAANKET1\backend
+   py -3.10 -m uvicorn app:app --reload
+
+3. Wait for this message:
+   "INFO:     Uvicorn running on http://127.0.0.1:8000"
+
+4. Test backend is working:
+   Open browser: http://127.0.0.1:8000
+   Should see: {"message":"SAANKET Neural Pipeline Active","endpoints":["/gesture-to-speech","/history"]}
+
+STEP 2: OPEN FRONTEND
+----------------------
+1. Open new browser tab
+2. Navigate to: c:\Users\LENOVO\Desktop\SAANKET1\frontend\index.html
+3. Click "SKIP LOGIN"
+4. Click "NEW NEURAL SESSION"
+5. Allow camera access
+
+STEP 3: TEST GESTURE RECOGNITION
+---------------------------------
+1. Look at the "System Logs" section (click terminal icon on left)
+2. You should see:
+   > Connection Established...
+   > Neural Session Initiated.
+   > Sending frame to backend...
+   > Response: Scanning...
+
+3. Show ISL gesture to camera (e.g., letter "A")
+4. Wait 2-3 seconds
+5. Check logs for: "Response: A" or "Detected: A"
+6. The display should show the letter
+7. Audio should play
+
+TROUBLESHOOTING:
+================
+
+PROBLEM: "ERROR: Failed to fetch"
+SOLUTION: Backend is not running. Go back to STEP 1.
+
+PROBLEM: "Response: Scanning..." (always)
+SOLUTION: 
+- Model confidence is below 85%
+- Try showing gesture more clearly
+- Ensure good lighting
+- Hold gesture steady for 3 seconds
+
+PROBLEM: No video showing
+SOLUTION:
+- Check camera permissions in browser
+- Try different browser (Chrome recommended)
+- Restart browser
+
+PROBLEM: "No gesture detected"
+SOLUTION:
+- Ensure hand is visible in frame
+- Try moving closer to camera
+- Check lighting conditions
+
+TESTING CHECKLIST:
+==================
+□ Backend running on port 8000
+□ Frontend loaded in browser
+□ Camera permission granted
+□ Video feed visible
+□ Logs showing "Sending frame to backend..."
+□ Logs showing "Response: ..." messages
+□ Display updates when gesture shown
+□ Audio plays when gesture detected
+
+If all checkboxes are ticked but still not working:
+1. Check browser console (F12) for errors
+2. Check backend terminal for errors
+3. Verify model files exist:
+   - gesture_model.h5
+   - labels.npy
+   - hand_landmarker.task
